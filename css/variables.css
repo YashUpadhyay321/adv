@@ -1,0 +1,87 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Single source of truth for colour, type, spacing and motion.
+   ========================================================================== */
+
+:root {
+  /* --- Palette (brand foundation) --- */
+  --c-ivory: #F5F2EC;
+  --c-ivory-2: #EAE5DC;
+  --c-charcoal: #202321;
+  --c-ink: #171A19;
+  --c-champagne: #B69A70;
+  --c-grey: #77766F;
+  --c-border: #DCD7CE;
+  --c-white: #FFFFFF;
+
+  /* --- Derived, accessibility-tuned tones ---
+     #77766F and #B69A70 do not reach WCAG AA (4.5:1) as small text on ivory,
+     so text uses these deeper variants; the originals remain for decoration. */
+  --c-text: var(--c-charcoal);
+  --c-text-muted: #5C5B55;          /* 6.0:1 on ivory */
+  --c-champagne-deep: #7A6242;      /* 5.6:1 on ivory – small labels */
+  --c-on-dark: #F5F2EC;
+  --c-on-dark-muted: rgba(245, 242, 236, 0.68);
+  --c-line-dark: rgba(245, 242, 236, 0.14);
+  --c-error: #9B3B2E;
+  --c-success: #3F5B45;
+
+  /* --- Typography --- */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-hero: clamp(2.3rem, min(1.3rem + 3.8vw, 8.4vh), 4.6rem);
+  --fs-display: clamp(2.2rem, 1.4rem + 2.9vw, 4rem);
+  --fs-h1: clamp(2rem, 1.4rem + 2.3vw, 3.4rem);
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem);
+  --fs-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  --fs-h4: clamp(1.12rem, 1.04rem + 0.35vw, 1.35rem);
+  --fs-quote: clamp(1.55rem, 1.1rem + 1.8vw, 2.75rem);
+  --fs-lead: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-label: 0.72rem;
+
+  --lh-tight: 0.98;
+  --lh-heading: 1.2;
+  --lh-body: 1.72;
+
+  --ls-label: 0.22em;
+  --ls-nav: 0.04em;
+
+  /* --- Space & layout --- */
+  --container: 1440px;
+  --container-narrow: 1040px;
+  --gutter: clamp(1.25rem, 0.4rem + 3.4vw, 4rem);
+  --grid-gap: clamp(1rem, 0.4rem + 1.8vw, 2rem);
+  --measure: 62ch;
+
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  --space-xl: clamp(2.25rem, 1.7rem + 2vw, 3.75rem);
+  --space-2xl: clamp(2.75rem, 2rem + 2.8vw, 5rem);
+  --space-section: clamp(3.25rem, 2.4rem + 4vw, 6.5rem);
+
+  --header-h: 84px;
+  --radius: 2px;
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.25s;
+  --dur: 0.5s;
+  --dur-slow: 0.9s;
+
+  /* --- Effects --- */
+  --shadow-header: 0 1px 0 rgba(32, 35, 33, 0.08), 0 10px 30px -18px rgba(32, 35, 33, 0.25);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-h: 68px;
+  }
+}

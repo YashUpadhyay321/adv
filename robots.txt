@@ -1,0 +1,8 @@
+# Replace the domain below with the live domain before launch.
+User-agent: *
+Allow: /
+Disallow: /partials/
+Disallow: /tools/
+Disallow: /articles/article-template.html
+
+Sitemap: https://www.example.com/sitemap.xml

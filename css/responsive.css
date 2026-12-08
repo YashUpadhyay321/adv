@@ -1,0 +1,665 @@
+/* ==========================================================================
+   RESPONSIVE — deliberate layouts for laptop, tablet and mobile.
+   Breakpoints: 1280 · 1100 (nav) · 1024 (tablet) · 768 · 560 · 400
+   ========================================================================== */
+
+/* ---------- ≤ 1280: compact laptop ---------- */
+@media (max-width: 1280px) {
+  .site-nav__list {
+    gap: 1.35rem;
+  }
+}
+
+/* ---------- ≤ 1100: switch to the mobile menu ---------- */
+@media (max-width: 1100px) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1101px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* ---------- ≤ 1024: tablet ---------- */
+@media (max-width: 1024px) {
+  /* Hero: keep two columns, give the text more room */
+  .hero__content {
+    grid-column: 1 / span 7;
+  }
+
+  .hero__figure {
+    grid-column: 8 / -1;
+  }
+
+  /* Section heads stack */
+  .section-head__title,
+  .section-head__aside {
+    grid-column: 1 / -1;
+  }
+
+  .section-head__aside {
+    max-width: 60ch;
+  }
+
+  /* Introduction */
+  .intro__media {
+    grid-column: 1 / span 5;
+  }
+
+  .intro__content {
+    grid-column: 7 / -1;
+    padding-top: 0;
+  }
+
+  /* Practice rows: description moves beneath the title */
+  .practice-row {
+    grid-template-columns: 3rem minmax(0, 1fr) 3rem;
+    row-gap: 0.5rem;
+  }
+
+  .practice-row__desc {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 52ch;
+  }
+
+  .practice-row__arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  /* Experience: no sticky column */
+  .experience__intro,
+  .experience__timeline {
+    grid-column: 1 / -1;
+  }
+
+  .experience__sticky {
+    position: static;
+  }
+
+  .experience__sticky .measure {
+    max-width: 60ch;
+  }
+
+  .practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Principles 2 × 2 */
+  .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-l);
+  }
+
+  /* Philosophy: label above the statement */
+  .philosophy__head,
+  .philosophy__quote {
+    grid-column: 1 / -1;
+  }
+
+  .philosophy__head {
+    padding-top: 0;
+  }
+
+  .philosophy__quote {
+    grid-column: 1 / -1;
+  }
+
+  .philosophy__text {
+    grid-column: 1 / span 9;
+  }
+
+  .philosophy--media .philosophy__grid {
+    grid-template-rows: none;
+  }
+
+  .philosophy--media .philosophy__quote,
+  .philosophy--media .philosophy__text,
+  .philosophy--media .philosophy__media {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .philosophy--media .philosophy__media {
+    aspect-ratio: 16 / 9;
+    max-height: none;
+  }
+
+  /* Insights */
+  .insights__feature,
+  .insights__list {
+    grid-column: 1 / -1;
+  }
+
+  .insights__feature .article-feature {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--grid-gap);
+  }
+
+  .insights-page .article-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* CTA */
+  .cta-band__content,
+  .cta-band__aside {
+    grid-column: 1 / -1;
+  }
+
+  .cta-band__aside {
+    max-width: 52ch;
+  }
+
+  /* Enquiry */
+  .enquiry__intro,
+  .enquiry__form {
+    grid-column: 1 / -1;
+  }
+
+  .enquiry__intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .enquiry__intro > * {
+    grid-column: 1 / -1;
+  }
+
+  /* Footer */
+  .site-footer__brand,
+  .site-footer__statement {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col,
+  .footer-col--wide,
+  .footer-col--nav {
+    grid-column: span 6;
+  }
+
+  /* Inner page layouts */
+  .page-hero__content,
+  .page-hero--portrait .page-hero__content {
+    grid-column: 1 / -1;
+  }
+
+  .page-hero__aside {
+    grid-column: 1 / span 8;
+  }
+
+  .page-hero__figure {
+    grid-column: 1 / span 6;
+    margin-top: var(--space-l);
+  }
+
+  .block__head,
+  .block__body {
+    grid-column: 1 / -1;
+  }
+
+  .split__media,
+  .split--reverse .split__media {
+    grid-column: 1 / span 7;
+    grid-row: auto;
+  }
+
+  .split__content,
+  .split--reverse .split__content {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .profile-intro__label,
+  .profile-intro__aside,
+  .profile-intro__body {
+    grid-column: 1 / -1;
+  }
+
+  .profile-intro__aside {
+    position: relative;
+    top: auto;
+    max-width: 34rem;
+  }
+
+  .profile-intro__body {
+    grid-row: 1;
+  }
+
+  .profile-chapter {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    row-gap: 0.6rem;
+  }
+
+  .profile-chapter__text {
+    grid-column: 2;
+  }
+
+  .practice-layout__nav,
+  .legal-layout__nav {
+    display: none;
+  }
+
+  .practice-layout__content,
+  .legal-layout__body {
+    grid-column: 1 / -1;
+  }
+
+  .article-layout__aside,
+  .article-layout__body {
+    grid-column: 1 / -1;
+  }
+
+  .article-layout__aside > div {
+    position: static;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* ---------- ≤ 900: credentials strip in two rows ---------- */
+@media (max-width: 900px) {
+  .hero__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__fact:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hero__fact:nth-child(n + 3) {
+    border-top: 1px solid var(--c-border);
+  }
+
+  .hero--dark .hero__fact:nth-child(n + 3) {
+    border-top-color: var(--c-line-dark);
+  }
+}
+
+/* ---------- ≤ 768: mobile ---------- */
+@media (max-width: 768px) {
+  :root {
+    --space-section: clamp(3rem, 2.2rem + 4vw, 4rem);
+  }
+
+  /* Every 12-column grid collapses to a single column */
+  .grid > *,
+  .block > *,
+  .practice-layout > *,
+  .article-layout > *,
+  .legal-layout > *,
+  .section-head > *,
+  .hero__grid > *,
+  .philosophy__grid > * {
+    grid-column: 1 / -1;
+  }
+
+  .page-hero--portrait .page-hero__content,
+  .split--reverse .split__media,
+  .split--reverse .split__content {
+    grid-column: 1 / -1;
+  }
+
+  .brand__name {
+    font-size: 1.1rem;
+  }
+
+  .brand__mark {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 0.95rem;
+  }
+
+  .menu-toggle__label {
+    display: none;
+  }
+
+  /* Hero: text first, portrait beneath, facts stacked.
+     The stacked layout is naturally taller than one screen. */
+  .hero {
+    min-height: 0;
+    padding-top: calc(var(--header-h) + 2rem);
+    padding-bottom: 0;
+  }
+
+  .hero__content .lead {
+    font-size: var(--fs-lead);
+  }
+
+  .hero__title {
+    font-size: clamp(2.3rem, 1.3rem + 3.8vw, 3.4rem);
+  }
+
+  .hero__portrait {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero__facts {
+    margin-top: var(--space-xl);
+  }
+
+  .hero__grid {
+    row-gap: var(--space-l);
+  }
+
+  .hero__figure {
+    width: 100%;
+    max-width: 26rem;
+  }
+
+  .hero__facts {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-xl);
+  }
+
+  .hero__fact,
+  .hero__fact + .hero__fact {
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 1rem;
+    padding: 1rem 0;
+    border-left: 0;
+  }
+
+  .hero__fact + .hero__fact {
+    border-top: 1px solid var(--c-border);
+  }
+
+  .hero--dark .hero__fact + .hero__fact {
+    border-top-color: var(--c-line-dark);
+  }
+
+  .hero__plate {
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .intro__badge {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  /* Introduction */
+  .intro__media {
+    max-width: 30rem;
+  }
+
+  /* Practice rows */
+  .practice-row {
+    grid-template-columns: 2.25rem minmax(0, 1fr) 2.5rem;
+    column-gap: 0.85rem;
+  }
+
+  .practice-row__arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .practice-row__desc {
+    font-size: 0.9rem;
+  }
+
+  .practice__foot .btn {
+    width: 100%;
+  }
+
+  /* Timeline */
+  .timeline__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  /* Ledger rows become stacked entries with inline labels */
+  .ledger__head {
+    display: none;
+  }
+
+  .ledger__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .ledger__cell-label {
+    display: block;
+  }
+
+  /* Insights */
+  .insights__feature .article-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Enquiry */
+  .enquiry__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .enquiry__intro .contact-list {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .enquiry__form {
+    margin-inline: calc(var(--gutter) * -0.5);
+  }
+
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .form__actions .btn {
+    width: 100%;
+  }
+
+  /* Steps */
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step,
+  .step + .step {
+    padding: 1.75rem 0;
+    border-left: 0;
+  }
+
+  .step + .step {
+    border-top: 1px solid var(--c-border);
+  }
+
+  .step::before {
+    margin-bottom: 1rem;
+  }
+
+  /* Footer */
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Inner pages */
+  .page-hero__figure {
+    grid-column: 1 / -1;
+    max-width: 26rem;
+  }
+
+  .split__media,
+  .split--reverse .split__media {
+    grid-column: 1 / -1;
+  }
+
+  .columns-2 {
+    columns: 1;
+  }
+
+  .practice-detail__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .practice-detail__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .article-cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .article-layout__aside > div {
+    grid-auto-flow: row;
+    justify-content: start;
+  }
+
+  .visit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* With aspect-ratio, a min-height also sets a minimum width
+     (18rem × 4/3 ≈ 384px), which pushed the map past the screen on phones */
+  .map__frame {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* Footer: roomier rows so links are comfortable to tap */
+  .footer-col ul {
+    gap: 0.15rem;
+  }
+
+  .footer-col a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  .detail__action {
+    padding-block: 0.6rem;
+  }
+}
+
+/* Touch screens: enlarge the hit area of text links without moving them */
+@media (hover: none) and (pointer: coarse) {
+  .link-arrow {
+    padding-top: 0.75rem;
+    margin-top: -0.75rem;
+  }
+}
+
+/* ---------- ≤ 560: small phones ---------- */
+@media (max-width: 560px) {
+  .principles,
+  .practice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .background__badge {
+    right: 0.75rem;
+    bottom: 0;
+    padding: 0.8rem 1.1rem 0.8rem 1rem;
+  }
+
+  .background__facts .facts__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .principle__top {
+    margin-bottom: 1.25rem;
+  }
+
+  .article-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-col,
+  .footer-col--wide,
+  .footer-col--nav {
+    grid-column: 1 / -1;
+  }
+
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure-stat,
+  .figure-stat + .figure-stat {
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    column-gap: 1rem;
+    padding: 1rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .figure-stat__note {
+    grid-column: 2;
+  }
+
+  .facts__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .hero__fact,
+  .hero__fact + .hero__fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .btn-group .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- ≤ 400: narrowest phones ---------- */
+@media (max-width: 400px) {
+  /* Keep the brand clear of the menu button */
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.65rem;
+  }
+
+  .brand__role {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Button labels stay on one line */
+  .btn {
+    gap: 0.65rem;
+    padding-inline: 1.1rem;
+    letter-spacing: 0.13em;
+  }
+
+  .link-arrow {
+    letter-spacing: 0.12em;
+  }
+}

@@ -1,0 +1,71 @@
+<form class="form" data-enquiry-form name="consultation" method="POST" action="{{root}}contact.html" data-netlify="true" netlify-honeypot="company">
+  <input type="hidden" name="form-name" value="consultation">
+
+  <div class="form__head">
+    <h3 class="form__title">Send an enquiry</h3>
+    <p>A short, general outline is enough. Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+  </div>
+  <p class="hp-field" aria-hidden="true">
+    <label>Leave this field empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+  </p>
+
+  <div class="field">
+    <label class="field__label" for="f-name">Full name<span class="req" aria-hidden="true">*</span></label>
+    <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+    <p class="field__error" id="f-name-error"></p>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="f-email">Email address<span class="req" aria-hidden="true">*</span></label>
+    <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-error">
+    <p class="field__error" id="f-email-error"></p>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="f-phone">Phone number <span class="field__optional">(optional)</span></label>
+    <input class="field__input" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-error">
+    <p class="field__error" id="f-phone-error"></p>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="f-area">Area of legal concern</label>
+    <select class="field__input" id="f-area" name="area" data-render="practice-options">
+      <option value="">Select an area</option>
+      <option value="Other / not sure">Other / not sure</option>
+    </select>
+  </div>
+
+  <div class="field field--full">
+    <label class="field__label" for="f-subject">Subject<span class="req" aria-hidden="true">*</span></label>
+    <input class="field__input" id="f-subject" name="subject" type="text" required aria-describedby="f-subject-error">
+    <p class="field__error" id="f-subject-error"></p>
+  </div>
+
+  <div class="field field--full">
+    <label class="field__label" for="f-message">Brief message<span class="req" aria-hidden="true">*</span></label>
+    <textarea class="field__input" id="f-message" name="message" rows="5" maxlength="2000" required aria-describedby="f-message-hint f-message-error"></textarea>
+    <div class="field__meta">
+      <p class="field__hint" id="f-message-hint">A short, general outline is enough. Please do not include confidential details.</p>
+      <span class="field__count" data-char-count aria-hidden="true">0 / 2000</span>
+    </div>
+    <p class="field__error" id="f-message-error"></p>
+  </div>
+
+  <div class="field field--full">
+    <label class="check">
+      <input type="checkbox" name="consent" value="yes" required aria-describedby="f-consent-error">
+      <span>I have read the <a class="link-inline" href="{{root}}privacy-policy.html">Privacy Policy</a> and understand that submitting this form does not create a lawyer&ndash;client relationship.</span>
+    </label>
+    <p class="field__error" id="f-consent-error"></p>
+  </div>
+
+  <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
+
+  <div class="form__actions">
+    <button class="btn" type="submit">
+      <span data-label="Send Enquiry">Send Enquiry</span>
+      <svg class="icon btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+    <p>Your details are used only to respond to this enquiry.</p>
+  </div>
+</form>
