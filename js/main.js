@@ -227,7 +227,6 @@
             : "") +
           '<span class="practice-card__top">' +
           '<span class="practice-card__icon">' + icon(area.icon || "file-text") + "</span>" +
-          '<span class="practice-card__num">' + pad(i + 1) + "</span>" +
           "</span>" +
           '<h3 class="practice-card__title">' + esc(area.title) + "</h3>" +
           '<p class="practice-card__text">' + esc(area.short) + "</p>" +
@@ -240,8 +239,8 @@
 
   render("practice-index", function () {
     return practice
-      .map(function (area, i) {
-        return '<li><a href="#' + esc(area.slug) + '"><span>' + pad(i + 1) + "</span>" + esc(area.title) + "</a></li>";
+      .map(function (area) {
+        return '<li><a class="pa-chip" href="#' + esc(area.slug) + '">' + icon(area.icon || "file-text") + "<span>" + esc(area.title) + "</span></a></li>";
       })
       .join("");
   });
@@ -252,31 +251,32 @@
     return ' srcset="' + esc(url(path)) + " 800w, " + esc(url(path.replace(/-800\.webp$/, "-1600.webp"))) + ' 1600w"';
   }
 
+  /* Practice areas page: photo on one side, content on the other, alternating */
   render("practice-detail", function () {
     return practice
-      .map(function (area, i) {
+      .map(function (area) {
         var issues = (area.issues || [])
           .map(function (item) {
             return "<li>" + icon("check") + "<span>" + esc(item) + "</span></li>";
           })
           .join("");
         return (
-          '<article class="practice-detail" id="' + esc(area.slug) + '" data-reveal>' +
-          '<header class="practice-detail__head">' +
-          '<span class="practice-detail__num">' + pad(i + 1) + "</span>" +
-          '<h2 class="practice-detail__title">' + esc(area.title) + "</h2>" +
-          (area.placeholder ? phNote("Placeholder — to be confirmed") : "") +
-          "</header>" +
-          '<div class="practice-detail__body">' +
-          '<p class="practice-detail__overview">' + esc(area.overview) + "</p>" +
-          '<div class="practice-detail__cols">' +
-          '<div class="practice-detail__matters"><h3 class="practice-detail__label">Typical matters</h3><ul class="checklist" role="list">' + issues + "</ul></div>" +
-          '<aside class="practice-detail__advice"><h3 class="practice-detail__label">Worth knowing</h3><p>' + esc(area.advisory) + "</p>" +
-          '<a class="link-arrow" href="' + url("contact.html?area=" + area.slug + "#enquiry") + '">Discuss a matter ' + icon("arrow-right") + "</a></aside>" +
-          "</div></div>" +
+          '<article class="pa-item" id="' + esc(area.slug) + '" data-reveal>' +
           (area.image
-            ? '<figure class="practice-detail__media media media--zoom"><img src="' + esc(url(area.image)) + '"' + srcset(area.image) + ' sizes="(max-width: 1024px) 92vw, 60vw" alt="" loading="lazy" decoding="async" width="800" height="533"></figure>'
+            ? '<figure class="pa-item__media"><div class="media media--zoom"><img src="' + esc(url(area.image)) + '"' + srcset(area.image) + ' sizes="(max-width: 1024px) 92vw, 40vw" alt="" loading="lazy" decoding="async" width="800" height="533"></div></figure>'
             : "") +
+          '<div class="pa-item__content">' +
+          '<header class="pa-item__head">' +
+          '<span class="pa-item__icon">' + icon(area.icon || "file-text") + "</span>" +
+          '<h2 class="pa-item__title">' + esc(area.title) + "</h2>" +
+          "</header>" +
+          (area.placeholder ? phNote("Placeholder — to be confirmed") : "") +
+          '<p class="pa-item__overview">' + esc(area.overview) + "</p>" +
+          '<h3 class="pa-item__label">Typical matters</h3>' +
+          '<ul class="checklist pa-item__matters" role="list">' + issues + "</ul>" +
+          '<aside class="pa-item__advice"><h3 class="pa-item__label">Worth knowing</h3><p>' + esc(area.advisory) + "</p></aside>" +
+          '<a class="link-arrow pa-item__cta" href="' + url("contact.html?area=" + area.slug + "#enquiry") + '">Discuss a ' + esc(area.title.toLowerCase()) + " matter " + icon("arrow-right") + "</a>" +
+          "</div>" +
           "</article>"
         );
       })
@@ -324,10 +324,14 @@
       '<ol class="timeline__list" role="list">' +
       items
         .map(function (item) {
+          /* Unconfirmed [Year] values are left out until the real year is added */
+          var hasYear = item.year && !isPlaceholder(item.year);
           return (
-            '<li class="timeline__item">' +
-            '<span class="timeline__year">' + fmt(item.year) + "</span>" +
-            '<div class="timeline__body"><h3 class="timeline__title">' + fmt(item.title) + "</h3>" +
+            '<li class="timeline__item' + (hasYear ? "" : " timeline__item--no-year") + '">' +
+            (hasYear ? '<span class="timeline__year">' + fmt(item.year) + "</span>" : "") +
+            '<div class="timeline__body">' +
+            (item.tag ? '<span class="timeline__tag">' + esc(item.tag) + "</span>" : "") +
+            '<h3 class="timeline__title">' + fmt(item.title) + "</h3>" +
             '<p class="timeline__text">' + fmt(item.text) + "</p></div>" +
             "</li>"
           );
@@ -398,9 +402,8 @@
         var year = "";
         if (item.year && !isPlaceholder(item.year)) {
           year = '<span class="credential__year">' + esc(yearPrefix + item.year) + "</span>";
-        } else if (showPending) {
-          year = '<span class="credential__year credential__year--pending">' + esc(opts.pendingYear || "Year TBC") + "</span>";
         }
+        /* Unconfirmed years are not shown at all */
 
         var institution = isPlaceholder(item.institution)
           ? showPending
@@ -415,7 +418,7 @@
         return (
           '<li class="' + cls + '">' +
           '<div class="credential__top">' +
-          '<span class="credential__meta"><span class="credential__num">' + pad(i + 1) + "</span>" +
+          '<span class="credential__meta">' +
           '<span class="credential__level">' + esc(item.level || "") + "</span></span>" +
           year +
           "</div>" +

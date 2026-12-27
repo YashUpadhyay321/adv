@@ -30,7 +30,6 @@ Opening `index.html` directly by double-clicking also works for most pages. A lo
 index.html              Home
 about.html              About
 practice-areas.html     Practice areas (rendered from data)
-experience.html         Experience & qualifications
 insights.html           Article listing with category filters
 contact.html            Contact details, enquiry form, map (hidden until set)
 privacy-policy.html     DRAFT policy (noindex until approved)
@@ -190,6 +189,7 @@ This replaces the content between `<!-- partial:name -->` markers in every page.
 
 - **Colours** come from `css/variables.css`. Champagne `#B69A70` and grey `#77766F` are below WCAG AA contrast for small text on ivory. Small text therefore uses the deeper tones `--c-champagne-deep` (#7A6242) and `--c-text-muted` (#5C5B55), and the original values are kept for decoration.
 - **Type:** Playfair Display for headings, Manrope for text, with fluid `clamp()` sizes.
+- **Large screens:** every size is in `rem`, and from about 1560 px wide (where the content band reaches its full width) the root font size grows with the viewport (`css/variables.css`). The band therefore fills every wider screen, and a 4K TV or a zoomed-out window shows the same proportions as a desktop. Phone and tablet breakpoints are unchanged.
 - **Motion:** GSAP 3 and ScrollTrigger load from jsDelivr. Scroll reveals only slide content a few pixels into place and never hide it, so the page reads fully in screenshots and previews. Only the hero entrance starts hidden, and it is shown immediately if GSAP fails to load, JavaScript is disabled or the visitor prefers reduced motion. Lenis smooth scrolling was deliberately left out in favour of native scrolling, for accessibility and performance.
 - **Icons:** Lucide icon geometry, inlined as SVG (no icon library download).
 

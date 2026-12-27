@@ -17,7 +17,7 @@ window.SITE_CONFIG = {
     name: "Piyush Lakhera",
     initials: "PL",
     /* Practice name shown with the logo */
-    practiceName: "The Chambers of Piyush Lakhera",
+    practiceName: "The Office of Piyush Lakhera",
     /* Path to the logo image (e.g. "assets/images/logo.png"). While empty,
        the "PL" monogram is used in the header and disclaimer. */
     logo: "assets/images/logo-mark.png",
@@ -26,17 +26,17 @@ window.SITE_CONFIG = {
     location: "New Delhi, India",
     /* Short statement used in the footer */
     statement:
-      "The Chamber of Mr. Piyush Lakhera — an independent law practice in Delhi, advising and representing clients in criminal, white-collar, matrimonial, property, writ and commercial matters.",
+      "The Office of Mr. Piyush Lakhera is an independent law practice based in New Delhi, advising and representing clients in criminal, white-collar, matrimonial, property, writ and commercial matters.",
   },
 
   /* ---- Contact ------------------------------------------------------------ */
   contact: {
     email: "office.piyushlakhera@gmail.com",
     phone: "+91 93547 76474",
-    /* Chamber (court) address — one line per array item */
-    address: ["Chamber No. 628, Lawyers’ Chamber Block", "Dwarka Court Complex", "New Delhi"],
+    /* The office is the only address shown on the site — one line per array item */
+    address: ["17, Central Lane, Babar Road", "New Delhi 110001"],
     /* Office address — one line per array item */
-    officeAddress: ["17, Central Lane, Babar Road", "New Delhi – 110001"],
+    officeAddress: ["17, Central Lane, Babar Road", "New Delhi 110001"],
     hours: ["Monday – Saturday: 10:00 – 18:00", "Consultations by appointment"],
     /* Google Maps embed URL (the src="" value of the embed iframe).
        The map stays hidden when this is empty. */

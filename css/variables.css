@@ -50,8 +50,8 @@
   --ls-nav: 0.04em;
 
   /* --- Space & layout --- */
-  --container: 1440px;
-  --container-narrow: 1040px;
+  --container: 90rem;          /* 1440px at the default root size */
+  --container-narrow: 65rem;   /* 1040px */
   --gutter: clamp(1.25rem, 0.4rem + 3.4vw, 4rem);
   --grid-gap: clamp(1rem, 0.4rem + 1.8vw, 2rem);
   --measure: 62ch;
@@ -66,7 +66,7 @@
   --space-2xl: clamp(2.75rem, 2rem + 2.8vw, 5rem);
   --space-section: clamp(3.25rem, 2.4rem + 4vw, 6.5rem);
 
-  --header-h: 84px;
+  --header-h: 5.25rem;         /* 84px */
   --radius: 2px;
 
   /* --- Motion --- */
@@ -82,6 +82,20 @@
 
 @media (max-width: 768px) {
   :root {
-    --header-h: 68px;
+    --header-h: 4.25rem;       /* 68px */
+  }
+}
+
+/* --- Large screens: desktops, TVs, 4K and QHD monitors, zoomed-out windows ---
+   Every size on the site is written in rem, so scaling the root font size
+   scales the whole design. The content band reaches its full width at about
+   1560px; from there the root grows with the viewport width (16px at 1560,
+   ~19.7px at 1920, ~39px at 3840), so the band always fills the screen with
+   only the gutter at the sides, and every wider screen or zoomed-out window
+   shows exactly the same proportions. The floor keeps the browser's own
+   default (and the reader's text-size setting) as the minimum. */
+@media (min-width: 1560px) {
+  html {
+    font-size: max(1rem, calc(100vw / 97.5));
   }
 }

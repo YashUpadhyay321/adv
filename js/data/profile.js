@@ -12,33 +12,39 @@ window.PROFILE = {
   timeline: [
     {
       year: "[Year]",
+      tag: "Undergraduate",
       title: "B.A. (Hons.) History",
       text: "Sri Guru Tegh Bahadur Khalsa College, University of Delhi.",
     },
     {
       year: "[Year]",
+      tag: "Law degree",
       title: "LL.B.",
       text: "Campus Law Centre, Faculty of Law, University of Delhi.",
     },
     {
       year: "[Year]",
+      tag: "Bar Council of Delhi",
       title: "Enrolment as an Advocate",
       text: "Enrolled with the Bar Council of Delhi.",
     },
     {
       year: "[Year]",
+      tag: "Postgraduate",
       title: "LL.M. in Criminal Law",
       text: "University School of Law and Legal Studies, Guru Gobind Singh Indraprastha University (GGSIPU).",
     },
     {
       year: "[Year]",
+      tag: "Specialised study",
       title: "Diploma in International Human Rights, Humanitarian Law and Refugee Law",
       text: "Specialised study of international human rights and humanitarian law.",
     },
     {
       year: "[Year] – Present",
-      title: "The Chamber of Mr. Piyush Lakhera",
-      text: "Founded an independent law practice as Advocate and Legal Consultant, with chambers at the Dwarka Court Complex, New Delhi.",
+      tag: "Present",
+      title: "The Office of Mr. Piyush Lakhera",
+      text: "Founded an independent law practice as Advocate and Legal Consultant, with its office at 17, Central Lane, Babar Road, New Delhi.",
     },
   ],
 
@@ -82,27 +88,24 @@ window.PROFILE = {
     },
   ],
 
-  /* Shown as a definition list on the Experience page */
+  /* Enrolment details (no longer shown; the Experience page was removed) */
   enrolment: [
     { label: "Enrolled with", value: "Bar Council of Delhi" },
     { label: "Year of enrolment", value: "[Year]" },
     { label: "Enrolment number", value: "[Enrolment number]" },
-    { label: "Chambers", value: "Chamber No. 628, Lawyers’ Chamber Block, Dwarka Court Complex, New Delhi" },
-    { label: "Office", value: "17, Central Lane, Babar Road, New Delhi – 110001" },
-    { label: "Practice", value: "The Chamber of Mr. Piyush Lakhera — Advocate & Legal Consultant" },
+    { label: "Office", value: "17, Central Lane, Babar Road, New Delhi 110001" },
+    { label: "Practice", value: "The Office of Mr. Piyush Lakhera — Advocate & Legal Consultant" },
   ],
 
   /* Quick facts used on the homepage introduction and About page */
   facts: [
     { label: "Education", value: "LL.M. (Criminal Law), GGSIPU · LL.B., Campus Law Centre, University of Delhi" },
     { label: "Enrolment", value: "Bar Council of Delhi" },
-    { label: "Chambers", value: "Dwarka Court Complex, New Delhi" },
   ],
 
   /* At-a-glance figures — leave value as "—" until verified */
   figures: [
     { value: "6", label: "Areas of practice", note: "" },
-    { value: "—", label: "Years in practice", note: "[To be confirmed]" },
     { value: "LL.M.", label: "Criminal Law", note: "GGSIPU" },
   ],
 

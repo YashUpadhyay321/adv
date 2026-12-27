@@ -33,7 +33,7 @@ window.PRACTICE_AREAS = [
   {
     slug: "white-collar-crime",
     icon: "briefcase",
-    title: "White Collar Crime",
+    title: "White-Collar Crime",
     short: "Defence and advice in economic offences, fraud, cheating and financial disputes with a criminal dimension.",
     overview:
       "White-collar matters combine complex documents with serious criminal exposure. The work involves a careful review of transactions and records, an early assessment of the legal position, and a strategy that weighs both criminal and civil remedies.",

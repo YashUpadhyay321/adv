@@ -707,6 +707,8 @@ a:focus-visible > .media--zoom img {
 .media--landscape { aspect-ratio: 3 / 2; }
 .media--wide { aspect-ratio: 16 / 9; }
 .media--square { aspect-ratio: 1; }
+/* Matches a standard 4:3 photo exactly, so the whole picture shows */
+.media--photo { aspect-ratio: 4 / 3; }
 
 /* --------------------------------------------------------------------------
    6. Facts list (definition list with hairlines)
@@ -880,6 +882,11 @@ a:focus-visible > .media--zoom img {
   grid-template-columns: minmax(6.5rem, 9rem) 1fr;
   gap: 0.5rem var(--grid-gap);
   padding-bottom: clamp(2rem, 1.6rem + 1.6vw, 3.25rem);
+}
+
+/* No confirmed year: the entry uses the full width */
+.timeline__item--no-year {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .timeline__item:last-child {
@@ -2780,7 +2787,7 @@ noscript .noscript-note,
 }
 
 .principle__top {
-  flex-direction: row-reverse;
+  flex-direction: row;
   align-items: center;
 }
 
