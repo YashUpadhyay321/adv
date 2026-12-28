@@ -115,71 +115,79 @@
     </section>
 
     <!-- 01 Personal introduction -->
-    <section class="section profile-intro" aria-labelledby="intro-title">
-      <div class="container grid profile-intro__grid">
+    <section class="section profile-intro profile-intro--editorial" aria-labelledby="intro-title">
+      <div class="container profile-intro__wrap">
         <h2 class="visually-hidden" id="intro-title">Personal introduction</h2>
 
-        <aside class="profile-intro__aside" data-reveal>
-          <p class="eyebrow">Profile</p>
-          <p class="profile-intro__name">Piyush Lakhera</p>
-          <p class="profile-intro__role">Advocate &amp; Legal Consultant</p>
-          <dl class="profile-intro__creds">
-            <div><dt>Enrolment</dt><dd>Bar Council of Delhi</dd></div>
-            <div><dt>Office</dt><dd>Babar Road, New Delhi</dd></div>
-          </dl>
-        </aside>
+        <div class="pi-top">
+          <p class="profile-intro__lead" data-reveal>Mr. Piyush Lakhera is an independent legal professional and the founder of <em>The Office of Mr.&nbsp;Piyush Lakhera</em>, Advocate and Legal Consultant. He is a Delhi-based advocate, enrolled with the Bar Council of Delhi.</p>
+          <aside class="pi-contact" data-reveal aria-label="Contact the office">
+            <p class="pi-contact__label">Speak with the office</p>
+            <a class="pi-contact__phone" href="tel:+919354776474" data-config-href="phone" data-config="contact.phone">+91 93547 76474</a>
+            <a class="pi-contact__email" href="mailto:office.piyushlakhera@gmail.com" data-config-href="email" data-config="contact.email">office.piyushlakhera@gmail.com</a>
+            <p class="pi-contact__note">Monday &ndash; Saturday, by appointment</p>
+            <a class="link-arrow" href="contact.html#enquiry">Request a consultation <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </aside>
+        </div>
 
-        <div class="profile-intro__body">
-          <p class="profile-intro__lead" data-reveal>Mr. Piyush Lakhera is an independent legal practitioner and the founder of <em>The Office of Mr.&nbsp;Piyush Lakhera</em>, Advocate and Legal Consultant. He is enrolled with the Bar Council of Delhi.</p>
+        <ul class="pi-cards" role="list" data-reveal-stagger>
+            <li class="pi-card">
+              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+              <span class="pi-card__label">Enrolment</span>
+              <span class="pi-card__value">Bar Council of Delhi</span>
+            </li>
+            <li class="pi-card">
+              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span class="pi-card__label">Office</span>
+              <span class="pi-card__value">17, Central Lane, Babar Road, New Delhi</span>
+            </li>
+            <li class="pi-card">
+              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+              <span class="pi-card__label">Education</span>
+              <span class="pi-card__value">LL.M. in Criminal Law, GGSIPU &middot; LL.B., Campus Law Centre</span>
+            </li>
+            <li class="pi-card">
+              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+              <span class="pi-card__label">Practice focus</span>
+              <span class="pi-card__value">Criminal, White-Collar, Matrimonial &amp; Constitutional Law</span>
+            </li>
+        </ul>
 
-          <ol class="profile-chapters" role="list" data-reveal-stagger>
-            <li class="profile-chapter">
-              <span class="profile-chapter__num" aria-hidden="true">01</span>
-              <h3 class="profile-chapter__title">Foundation</h3>
-              <p class="profile-chapter__text">He completed his LL.B. at Campus Law Centre, Faculty of Law, University of Delhi, after a Bachelor of Arts (Honours) in History from Sri Guru Tegh Bahadur Khalsa College, University of Delhi.</p>
-            </li>
-            <li class="profile-chapter">
-              <span class="profile-chapter__num" aria-hidden="true">02</span>
-              <h3 class="profile-chapter__title">Specialisation</h3>
-              <p class="profile-chapter__text">He went on to complete an LL.M. in Criminal Law at the University School of Law and Legal Studies, Guru Gobind Singh Indraprastha University, and holds a Diploma in International Human Rights, Humanitarian Law and Refugee Law.</p>
-            </li>
-            <li class="profile-chapter">
-              <span class="profile-chapter__num" aria-hidden="true">03</span>
-              <h3 class="profile-chapter__title">Practice</h3>
-              <div class="profile-chapter__text">
-                <p>His practice covers six areas of law. He works from his office at 17, Central Lane, Babar Road, New Delhi.</p>
-                <ul class="profile-tags" role="list" aria-label="Areas of practice">
-                  <li>Criminal Law</li>
-                  <li>White-Collar Crime</li>
-                  <li>Matrimonial Law</li>
-                  <li>Property Law</li>
-                  <li>Writ Law</li>
-                  <li>Commercial Law</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
+        <div class="pi-bio" data-reveal>
+          <div class="pi-bio__col">
+            <h3 class="pi-bio__label">Education</h3>
+            <ul class="pi-list" role="list">
+              <li><span class="pi-list__title">LL.B.</span><span class="pi-list__meta">Campus Law Centre, Faculty of Law, University of Delhi</span></li>
+              <li><span class="pi-list__title">B.A. (Honours) in History</span><span class="pi-list__meta">Sri Guru Tegh Bahadur Khalsa College, University of Delhi</span></li>
+              <li><span class="pi-list__title">Diploma in International Human Rights, Humanitarian Law and Refugee Law</span></li>
+              <li><span class="pi-list__title">LL.M. in Criminal Law</span><span class="pi-list__meta">University School of Law and Legal Studies, Guru Gobind Singh Indraprastha University (GGSIPU)</span></li>
+            </ul>
+          </div>
+          <div class="pi-bio__col">
+            <h3 class="pi-bio__label">Practice focus</h3>
+            <ul class="pi-list pi-list--areas" role="list">
+              <li><span class="pi-list__title">Criminal Law</span></li>
+              <li><span class="pi-list__title">White-Collar Crime</span></li>
+              <li><span class="pi-list__title">Matrimonial Disputes</span></li>
+              <li><span class="pi-list__title">Constitutional Law</span></li>
+            </ul>
+            <p class="pi-bio__office"><span>Office</span>17, Central Lane, Babar Road, New Delhi</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 02 Professional background -->
-    <section class="section background" aria-labelledby="background-title">
+    <section class="section section--dark background background--dark" aria-labelledby="background-title">
       <div class="container grid split background__grid">
         <figure class="split__media background__media background__media--portrait">
-          <div class="media media--headshot" data-reveal-image>
-            <img src="assets/images/portrait-1100.webp"
-                 srcset="assets/images/portrait-640.webp 640w, assets/images/portrait-1100.webp 1100w"
+          <div class="media media--headshot media--office" data-reveal-image>
+            <img src="assets/images/office-tall-720.webp"
                  sizes="(max-width: 768px) 90vw, 32rem"
-                 alt="Portrait of Piyush Lakhera, Advocate" width="1100" height="1375" loading="lazy" decoding="async">
+                 alt="Mr. Lakhera&rsquo;s office at Babar Road, New Delhi, lined with law reports" width="720" height="960" loading="lazy" decoding="async">
           </div>
-          <figcaption class="background__badge" data-reveal>
-            <span class="background__badge-num">6</span>
-            <span class="background__badge-label">Areas of<br>practice</span>
-          </figcaption>
         </figure>
         <div class="split__content background__content">
-          <p class="eyebrow" data-reveal>Background</p>
           <h2 class="h2 background__title" id="background-title" data-reveal>Grounded in the <em>discipline</em> of practice.</h2>
           <div class="background__text" data-reveal>
             <p>Mr. Lakhera founded The Office of Mr. Piyush Lakhera as an independent practice, advising and representing clients as an advocate and legal consultant.</p>
@@ -198,7 +206,6 @@
       <div class="container">
         <div class="block">
           <div class="block__head credentials-head">
-            <p class="eyebrow" data-reveal>Education</p>
             <h2 class="h2" id="education-title" data-reveal>Educational <em>qualifications.</em></h2>
             <p data-reveal>Degrees and formal qualifications held by Mr. Lakhera, from the University of Delhi to specialised postgraduate study in criminal law.</p>
             <dl class="credentials-stats" data-reveal>
@@ -220,6 +227,14 @@
           <div class="block__head">
             <h2 class="h2" id="journey-title" data-reveal>Milestones along the way.</h2>
             <p data-reveal>An outline of Mr. Lakhera&rsquo;s education, enrolment and practice.</p>
+            <figure class="journey__figure" data-reveal>
+              <div class="media" data-reveal-image>
+                <img src="assets/images/library-wall-800.webp"
+                     srcset="assets/images/library-wall-800.webp 800w, assets/images/library-wall-1600.webp 1600w"
+                     sizes="(max-width: 1024px) 92vw, 34vw"
+                     alt="" loading="lazy" decoding="async">
+              </div>
+            </figure>
           </div>
           <div class="block__body">
             <div class="timeline" data-render="timeline"></div>
@@ -251,7 +266,6 @@
       <div class="container">
         <div class="block">
           <div class="block__head credentials-head">
-            <p class="eyebrow" data-reveal>Memberships</p>
             <h2 class="h2" id="memberships-title" data-reveal>Professional <em>memberships.</em></h2>
             <p data-reveal>Professional bodies with which Mr. Lakhera is enrolled or holds membership.</p>
           </div>
@@ -286,7 +300,6 @@
     <div class="container">
       <div class="grid site-footer__top">
         <div class="site-footer__brand">
-          <p class="site-footer__eyebrow">Begin a conversation</p>
           <p class="site-footer__name" data-config="advocate.name">Piyush Lakhera</p>
         </div>
         <div class="site-footer__statement">
