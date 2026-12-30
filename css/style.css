@@ -4691,3 +4691,11 @@ ul.pi-cards {
     display: none;
   }
 }
+
+.fact-line {
+  display: block;
+}
+
+.article-item__thumb {
+  display: none;
+}

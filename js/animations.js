@@ -26,6 +26,8 @@
   gsap.registerPlugin(ScrollTrigger);
 
   var EASE = "power3.out";
+  /* Phones: one short slide per element, no staggering or image zooms */
+  var phone = window.matchMedia("(max-width: 640px)").matches;
   var $$ = function (sel, scope) {
     return Array.prototype.slice.call((scope || document).querySelectorAll(sel));
   };
@@ -42,7 +44,7 @@
   if (heroImage) {
     tl.fromTo(heroImage, { opacity: 0 }, { opacity: 1, duration: 1.1 }, 0);
     var heroImg = heroImage.querySelector("img");
-    if (heroImg) tl.fromTo(heroImg, { scale: 1.06 }, { scale: 1, duration: 1.6, clearProps: "transform" }, 0);
+    if (heroImg && !phone) tl.fromTo(heroImg, { scale: 1.06 }, { scale: 1, duration: 1.6, clearProps: "transform" }, 0);
   }
 
   if (heroLines.length) {
@@ -61,12 +63,12 @@
   function slideIn(targets, trigger, stagger) {
     gsap.fromTo(
       targets,
-      { y: 22 },
+      { y: phone ? 12 : 22 },
       {
         y: 0,
-        duration: 0.9,
+        duration: phone ? 0.6 : 0.9,
         ease: EASE,
-        stagger: stagger || 0,
+        stagger: phone ? 0 : stagger || 0,
         clearProps: "transform",
         scrollTrigger: { trigger: trigger, start: "top 92%", once: true },
       }
@@ -81,7 +83,7 @@
     if (group.children.length) slideIn(group.children, group, 0.06);
   });
 
-  $$("[data-reveal-image]").forEach(function (el) {
+  if (!phone) $$("[data-reveal-image]").forEach(function (el) {
     var img = el.querySelector("img");
     if (!img) return;
     gsap.fromTo(

@@ -341,13 +341,23 @@
     );
   });
 
+  /* "LL.B., Campus Law Centre…" → lead + detail, so phones can stack the two */
+  function factLine(value) {
+    var i = String(value).indexOf(", ");
+    if (i < 0) return '<span class="fact-line"><span class="fact-line__lead">' + fmt(value) + "</span></span>";
+    return (
+      '<span class="fact-line"><span class="fact-line__lead">' + fmt(value.slice(0, i)) + "</span>" +
+      '<span class="fact-line__sep">, </span><span class="fact-line__detail">' + fmt(value.slice(i + 2)) + "</span></span>"
+    );
+  }
+
   render("facts", function (el) {
     var key = el.getAttribute("data-source") || "facts";
     var items = profile[key] || [];
     if (hideIfEmpty(el, items)) return;
     return items
       .map(function (f) {
-        return '<div class="facts__row"><dt>' + esc(f.label) + "</dt><dd>" + [].concat(f.value).map(fmt).join("<br>") + "</dd></div>"; /* an array = one line each */
+        return '<div class="facts__row"><dt>' + esc(f.label) + "</dt><dd>" + [].concat(f.value).map(factLine).join("") + "</dd></div>"; /* an array = one line each */
       })
       .join("");
   });
@@ -655,6 +665,11 @@
             a.classList.toggle("is-active", active);
             if (active) a.setAttribute("aria-current", "location");
             else a.removeAttribute("aria-current");
+            /* Keep the current tab in view when the index scrolls sideways */
+            var strip = active && a.closest(".pa-index__list");
+            if (strip && strip.scrollWidth > strip.clientWidth) {
+              strip.scrollTo({ left: strip.scrollLeft + a.getBoundingClientRect().left - 24, behavior: "smooth" });
+            }
           });
         });
       },
@@ -662,4 +677,50 @@
     );
     targets.forEach(function (t) { observer.observe(t); });
   });
+
+  /* ------------------------------------------------------------------------
+     Practice areas on phones: the swipe row advances by itself. It waits
+     while touched, focused, off screen or in a hidden tab, and
+     does not run for visitors who prefer reduced motion.
+     ------------------------------------------------------------------------ */
+
+  (function practiceCarousel() {
+    var row = document.querySelector('[data-render="practice-cards"]');
+    if (!row || row.children.length < 2) return;
+    if (!window.matchMedia("(max-width: 640px)").matches || !("IntersectionObserver" in window)) return;
+
+    var DELAY = 3500;
+    var cards = Array.prototype.slice.call(row.children);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var visible = false;
+    var held = false;
+    var timer = 0;
+
+    function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+    function current() {
+      var atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      return atEnd ? cards.length - 1 : Math.min(cards.length - 1, Math.round(row.scrollLeft / step()));
+    }
+    function schedule(delay) {
+      clearTimeout(timer);
+      if (!visible || held || document.hidden) return;
+      timer = setTimeout(function () {
+        var next = (current() + 1) % cards.length;
+        row.scrollTo({ left: next * step(), behavior: "smooth" });
+        schedule();
+      }, delay || DELAY);
+    }
+    row.addEventListener("touchstart", function () { held = true; clearTimeout(timer); }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function (type) {
+      row.addEventListener(type, function () { held = false; schedule(DELAY * 1.6); }, { passive: true });
+    });
+    row.addEventListener("focusin", function () { held = true; clearTimeout(timer); });
+    row.addEventListener("focusout", function () { held = false; schedule(); });
+    document.addEventListener("visibilitychange", function () { schedule(); });
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      schedule();
+    }, { threshold: 0.5 }).observe(row);
+
+  })();
 })();
