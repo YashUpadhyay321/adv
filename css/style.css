@@ -3680,39 +3680,10 @@ a.detail__value:hover,
   }
 }
 
-/* Name plate a little higher, overlapping the photo's lower edge. A soft
-   fade at the bottom of the portrait blends the white shirt into the frame,
-   so no bright sliver shows beside the plate. */
-.hero__figure .hero__plate,
-.page-hero__figure .hero__plate {
-  top: calc(100% - 1.5rem);
-}
-
+/* Hero portraits: just enough room below for the offset gold frame */
 .hero__figure,
 .page-hero--portrait .page-hero__figure {
-  margin-bottom: 4.5rem;
-}
-
-.hero__figure .hero__portrait::after,
-.page-hero__figure .media::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 22%;
-  background: linear-gradient(180deg, rgba(23, 26, 25, 0) 0%, rgba(23, 26, 25, 0.55) 100%);
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .hero__figure .hero__plate,
-  .page-hero__figure .hero__plate {
-    top: calc(100% - 1.25rem);
-  }
-
-  .hero__figure,
-  .page-hero--portrait .page-hero__figure {
-    margin-bottom: 4rem;
-  }
+  margin-bottom: 1rem;
 }
 
 /* Intro photo without the badge: only the offset frame needs room below */
@@ -3720,41 +3691,6 @@ a.detail__value:hover,
   margin-bottom: 1.25rem;
 }
 
-/* Intro photo caption: a soft fade over the desk with a gold label and the
-   address, magazine-style, so the photo has context without a badge */
-.intro__figure .media::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 38%;
-  background: linear-gradient(180deg, rgba(23, 26, 25, 0) 0%, rgba(23, 26, 25, 0.72) 100%);
-  pointer-events: none;
-}
-
-.intro__caption {
-  position: absolute;
-  z-index: 1;
-  left: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
-  bottom: clamp(0.9rem, 0.5rem + 1.2vw, 1.5rem);
-  display: grid;
-  gap: 0.3rem;
-  padding-left: 0.9rem;
-  border-left: 2px solid var(--c-champagne);
-}
-
-.intro__caption-label {
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--c-champagne);
-}
-
-.intro__caption-text {
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
-  color: var(--c-ivory);
-}
 
 /* About story without numbers: label column, then text */
 .profile-chapter {
@@ -4396,67 +4332,11 @@ ul.pi-cards {
   }
 }
 
-/* About intro: statement on the left, a quiet contact block on the right */
-.pi-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
-  align-items: end;
-  gap: var(--space-l) clamp(2rem, 1rem + 4vw, 5rem);
-}
-
-.pi-contact {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: 0.45rem;
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--c-champagne);
-}
-
-.pi-contact__label {
-  margin-bottom: 0.35rem;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--c-champagne-deep);
-}
-
-.pi-contact__phone {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
-  line-height: 1.2;
-  color: var(--c-ink);
-  transition: color 0.25s var(--ease-out);
-}
-
-.pi-contact__email {
-  font-size: 0.95rem;
-  color: var(--c-text);
-  overflow-wrap: anywhere;
-  transition: color 0.25s var(--ease-out);
-}
-
-.pi-contact__phone:hover,
-.pi-contact__email:hover {
-  color: var(--c-champagne-deep);
-}
-
-.pi-contact__note {
-  margin-bottom: 0.6rem;
-  font-size: var(--fs-small);
-  color: var(--c-text-muted);
-}
-
-/* The faint monogram steps back now that the right side has content */
-.profile-intro--editorial::before {
-  opacity: 0.045;
-}
-
-@media (max-width: 900px) {
-  .pi-top {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* About intro: the opening statement runs the full width */
+.profile-intro--editorial .pi-top .profile-intro__lead {
+  max-width: none;
+  font-size: clamp(1.3rem, 1rem + 1.35vw, 2.35rem);
+  text-wrap: pretty;
 }
 
 /* About biography as structured lists */
@@ -4532,5 +4412,282 @@ ul.pi-cards {
 @media (max-width: 768px) {
   .pi-bio {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Portrait at the desk: on frames wider than the photo, trim a little from
+   the shelves above and the desk below, keeping the face well placed */
+.hero__portrait img,
+.page-hero__figure .media img {
+  object-position: 50% 35%;
+}
+
+/* Desktop heroes: a larger, square portrait. The frame has the same shape as
+   the image file, so nothing is trimmed; its size follows the window height. */
+.hero__portrait picture,
+.page-hero__figure .media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 1025px) {
+  .hero__figure,
+  .page-hero--portrait .page-hero__figure {
+    grid-column: 8 / -1;
+    justify-self: end;
+    width: min(100%, max(20rem, calc(100svh - var(--header-h) - 9rem)));
+  }
+
+  .hero__figure .hero__portrait,
+  .page-hero--portrait .page-hero__figure .media--portrait {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .page-hero--portrait .page-hero__content {
+    grid-column: 1 / span 6;
+  }
+}
+
+/* Wide screens: a landscape 5:4 portrait, as tall as the square one */
+@media (min-width: 1280px) {
+  .hero__figure,
+  .page-hero--portrait .page-hero__figure {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    width: min(92%, calc(1.25 * max(20rem, 100svh - var(--header-h) - 9rem)));
+  }
+
+  .hero__content,
+  .page-hero--portrait .page-hero__content {
+    grid-row: 1;
+  }
+
+  .hero__figure .hero__portrait,
+  .page-hero--portrait .page-hero__figure .media--portrait {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* Keep the headline clear of the wide portrait on smaller, taller windows */
+@media (min-width: 1025px) {
+  .hero__title {
+    font-size: min(var(--fs-hero), 4.1vw);
+  }
+}
+
+/* Office photo: the warm grade is in the image file itself */
+.intro__figure .media img {
+  filter: none;
+}
+
+/* Education alone: four qualifications in two columns across the section */
+.pi-bio--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 769px) {
+  .pi-bio--single .pi-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .pi-bio--single .pi-list li:nth-child(2) {
+    padding-top: 0.2rem;
+  }
+
+  .pi-bio--single .pi-list li:nth-child(2)::before {
+    top: 0.95rem;
+  }
+}
+
+/* About hero, desktop: a restrained headline in the regular weight, with the
+   paragraph close beneath it, centred against the photo */
+@media (min-width: 1025px) {
+  .page-hero--portrait .page-hero__grid {
+    align-items: center;
+  }
+
+  .page-hero--portrait .page-hero__content {
+    gap: clamp(1.5rem, 4.4vh, 2.5rem);
+    padding: 0;
+  }
+
+  .page-hero--portrait .page-hero__title {
+    font-size: min(4.7vw, 11.5vh);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+  }
+
+  .page-hero--portrait .page-hero__content .lead {
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 0.92rem + 0.4vw, 1.35rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+}
+
+/* Libre Baskerville runs large and Source Sans 3 small at the same font-size;
+   matching their x-heights keeps the type scale balanced */
+:root {
+  font-size-adjust: 0.505;
+}
+
+@media (max-width: 340px) {
+  .btn {
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Libre Baskerville is wider: keep degree names on one line, and the quote
+   clear of its photograph */
+.credential:not(.credential--wide) .credential__title {
+  font-size: clamp(1.9rem, 1.3rem + 1.35vw, 2.6rem);
+  white-space: nowrap;
+}
+
+@media (min-width: 1025px) {
+  .philosophy--media .philosophy__quote {
+    padding-right: 2.5rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .site-footer .btn {
+    padding-inline: 0.8rem;
+    white-space: nowrap;
+  }
+}
+
+/* Side menu: a full-height ivory panel on the right edge. Name at the top,
+   links spread through the middle, contact details at the foot. */
+.mobile-menu {
+  width: min(84vw, 23rem);
+  padding: 0 1.75rem max(1.75rem, env(safe-area-inset-bottom));
+  background: var(--c-ivory);
+  color: var(--c-ink);
+  border-left: 0;
+}
+
+.menu-is-open body::after {
+  background: rgba(16, 18, 17, 0.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.menu-is-open .menu-toggle {
+  color: var(--c-ink);
+}
+
+.menu-is-open .menu-toggle__label {
+  display: none;
+}
+
+.menu-toggle__icon {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon {
+  transform: scale(0.8);
+}
+
+.mobile-menu__brand {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  height: var(--header-h);
+  padding-right: 3rem;
+  border-bottom: 1px solid var(--c-border);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.mobile-menu__brand small {
+  margin-top: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-champagne-deep);
+}
+
+/* The links share out the free height, so no blank area is left */
+.mobile-menu nav {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.mobile-menu ul.mobile-menu__list {
+  flex: 1;
+  padding-block: 0.5rem;
+  border-top: 0;
+}
+
+.mobile-menu .mobile-menu__list li {
+  flex: 1;
+  display: flex;
+  min-height: 2.9rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.mobile-menu .mobile-menu__list li:last-child {
+  border-bottom: 0;
+}
+
+.mobile-menu .mobile-menu__link {
+  flex: 1;
+  align-items: center;
+  padding-block: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.mobile-menu__link:hover,
+.mobile-menu .mobile-menu__link[aria-current="page"] {
+  color: var(--c-champagne-deep);
+}
+
+.mobile-menu .mobile-menu__footer {
+  flex: none;
+  gap: 1.1rem;
+  margin-top: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-champagne);
+}
+
+.mobile-menu__contact {
+  gap: 0;
+  font-size: 0.95rem;
+  color: var(--c-text);
+}
+
+.mobile-menu__contact a {
+  padding-block: 0.3rem;
+  white-space: nowrap;
+}
+
+.mobile-menu .mobile-menu__footer .btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-ivory);
+  --btn-border: var(--c-ink);
+  min-height: 3.1rem;
+  padding: 0.75rem 1rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+@media (max-width: 350px) {
+  .mobile-menu {
+    padding-inline: 1.35rem;
+  }
+
+  .mobile-menu__contact wbr {
+    display: none;
   }
 }

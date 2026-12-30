@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:wght@400..700&display=swap">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
@@ -26,7 +26,9 @@
   <meta property="og:url" content="https://www.example.com/">
   <meta property="og:image" content="https://www.example.com/assets/images/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" as="image" href="assets/images/portrait-1100.webp" imagesrcset="assets/images/portrait-640.webp 640w, assets/images/portrait-1100.webp 1100w" imagesizes="(max-width: 768px) 88vw, 32vw">
+  <link rel="preload" as="image" media="(max-width: 1024px)" href="assets/images/portrait-1100.webp" imagesrcset="assets/images/portrait-640.webp 640w, assets/images/portrait-1100.webp 1100w" imagesizes="(max-width: 768px) 88vw, 32vw">
+  <link rel="preload" as="image" media="(min-width: 1280px)" href="assets/images/portrait-wide-1210.webp" imagesrcset="assets/images/portrait-wide-800.webp 800w, assets/images/portrait-wide-1210.webp 1210w" imagesizes="40vw">
+  <link rel="preload" as="image" media="(min-width: 1025px) and (max-width: 1279.98px)" href="assets/images/portrait-square-970.webp" imagesrcset="assets/images/portrait-square-640.webp 640w, assets/images/portrait-square-970.webp 970w" imagesizes="40vw">
 </head>
 <body data-page="home" class="has-dark-hero">
   <!-- partial:header -->
@@ -61,13 +63,14 @@
   </header>
 
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu">
+    <p class="mobile-menu__brand"><span data-config="advocate.name">Piyush Lakhera</span><small>Advocate &amp; Legal Consultant</small></p>
     <nav aria-label="Mobile">
       <ul class="mobile-menu__list" role="list">
-        <li><a class="mobile-menu__link" data-nav="home" aria-current="page" href="index.html"><small>01</small>Home</a></li>
-        <li><a class="mobile-menu__link" data-nav="about" href="about.html"><small>02</small>About</a></li>
-        <li><a class="mobile-menu__link" data-nav="practice" href="practice-areas.html"><small>03</small>Practice Areas</a></li>
-        <li><a class="mobile-menu__link" data-nav="insights" href="insights.html"><small>04</small>Insights</a></li>
-        <li><a class="mobile-menu__link" data-nav="contact" href="contact.html"><small>05</small>Contact</a></li>
+        <li><a class="mobile-menu__link" data-nav="home" aria-current="page" href="index.html">Home</a></li>
+        <li><a class="mobile-menu__link" data-nav="about" href="about.html">About</a></li>
+        <li><a class="mobile-menu__link" data-nav="practice" href="practice-areas.html">Practice Areas</a></li>
+        <li><a class="mobile-menu__link" data-nav="insights" href="insights.html">Insights</a></li>
+        <li><a class="mobile-menu__link" data-nav="contact" href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="mobile-menu__footer">
@@ -108,16 +111,16 @@
 
         <figure class="hero__figure">
           <div class="hero__portrait media" data-hero-image>
+            <picture>
+              <source media="(min-width: 1280px)" srcset="assets/images/portrait-wide-800.webp 800w, assets/images/portrait-wide-1210.webp 1210w" sizes="40vw" width="1210" height="968">
+              <source media="(min-width: 1025px)" srcset="assets/images/portrait-square-640.webp 640w, assets/images/portrait-square-970.webp 970w" sizes="40vw" width="970" height="970">
             <img src="assets/images/portrait-1100.webp"
                  srcset="assets/images/portrait-640.webp 640w, assets/images/portrait-1100.webp 1100w"
                  sizes="(max-width: 768px) 88vw, 32vw"
                  alt="Portrait of Piyush Lakhera, Advocate"
                  width="1100" height="1375" fetchpriority="high" decoding="async">
+            </picture>
           </div>
-          <figcaption class="hero__plate" data-hero-fade>
-            <span class="hero__plate-name" data-config="advocate.name">Piyush Lakhera</span>
-            <span class="hero__plate-role">Advocate &middot; Bar Council of Delhi</span>
-          </figcaption>
         </figure>
       </div>
 
@@ -138,14 +141,10 @@
         <div class="intro__media">
           <figure class="intro__figure">
             <div class="media media--photo" data-reveal-image>
-              <img src="assets/images/office-1280.webp"
-                   srcset="assets/images/office-800.webp 800w, assets/images/office-1280.webp 1280w"
+              <img src="assets/images/office-warm-1280.webp"
+                   srcset="assets/images/office-warm-800.webp 800w, assets/images/office-warm-1280.webp 1280w"
                    sizes="(max-width: 768px) 100vw, 45vw"
                    alt="Mr. Lakhera&rsquo;s office at Babar Road, with law reports and reference books lining the shelves" width="1280" height="960" loading="lazy" decoding="async">
-              <figcaption class="intro__caption">
-                <span class="intro__caption-label">The office</span>
-                <span class="intro__caption-text">17, Central Lane, Babar Road, New Delhi</span>
-              </figcaption>
             </div>
           </figure>
         </div>
@@ -155,11 +154,11 @@
 
           <div class="intro__text stack" data-reveal>
             <p class="lead">Mr. Piyush Lakhera is an independent legal practitioner and the founder of The Office of Mr. Piyush Lakhera, Advocate and Legal Consultant. He is a Delhi-based advocate enrolled with the Bar Council of Delhi.</p>
-            <p class="muted">His practice covers criminal law, white-collar crime, matrimonial law, property law, writ law and commercial law. He holds an LL.M. in Criminal Law from the University School of Law and Legal Studies, GGSIPU, and an LL.B. from Campus Law Centre, Faculty of Law, University of Delhi.</p>
+            <p class="muted">His practice covers criminal law, white-collar crime, matrimonial law, property law, writ law and commercial law. He holds an LL.B. from Campus Law Centre, Faculty of Law, University of Delhi, and an LL.M. in Criminal Law from the University School of Law and Legal Studies, GGSIPU, Delhi.</p>
           </div>
 
           <dl class="facts" data-render="facts" data-reveal>
-            <div class="facts__row"><dt>Education</dt><dd>LL.M. (Criminal Law), GGSIPU &middot; LL.B., Campus Law Centre, University of Delhi</dd></div>
+            <div class="facts__row"><dt>Education</dt><dd>LL.B., Campus Law Centre, Faculty of Law, University of Delhi<br>LL.M. (Criminal Law), GGSIPU, Delhi</dd></div>
             <div class="facts__row"><dt>Enrolment</dt><dd>Bar Council of Delhi</dd></div>
           </dl>
 

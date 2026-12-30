@@ -347,7 +347,7 @@
     if (hideIfEmpty(el, items)) return;
     return items
       .map(function (f) {
-        return '<div class="facts__row"><dt>' + esc(f.label) + "</dt><dd>" + fmt(f.value) + "</dd></div>";
+        return '<div class="facts__row"><dt>' + esc(f.label) + "</dt><dd>" + [].concat(f.value).map(fmt).join("<br>") + "</dd></div>"; /* an array = one line each */
       })
       .join("");
   });

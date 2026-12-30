@@ -230,23 +230,58 @@
 
 .mobile-menu {
   position: fixed;
-  inset: 0;
+  inset: 0 0 0 auto;
+  width: min(86vw, 25rem);
   z-index: 110;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--header-h) + 2rem) var(--gutter) 2rem;
+  padding: calc(var(--header-h) + 2rem) var(--gutter) 2rem clamp(1.5rem, 6vw, 2.25rem);
   background: var(--c-ink);
+  border-left: 1px solid rgba(182, 154, 112, 0.35);
+  overscroll-behavior: contain;
   color: var(--c-on-dark);
   overflow-y: auto;
   visibility: hidden;
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.75s var(--ease-in-out), visibility 0s linear 0.75s;
+  transform: translateX(100%);
+  transition: transform 0.5s var(--ease-out), visibility 0s linear 0.5s;
 }
 
 .mobile-menu.is-open {
   visibility: visible;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.75s var(--ease-in-out), visibility 0s;
+  transform: none;
+  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.45);
+  transition: transform 0.6s var(--ease-out), visibility 0s;
+}
+
+/* The page stays visible, dimmed, behind the side panel */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: rgba(23, 26, 25, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-out), visibility 0s linear 0.45s;
+}
+
+.menu-is-open body::after {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.45s var(--ease-out), visibility 0s;
+}
+
+/* The logo would straddle the panel's edge, so it steps back */
+.site-header .brand {
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.menu-is-open .site-header .brand {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mobile-menu__list {
@@ -264,12 +299,13 @@
   display: flex;
   align-items: baseline;
   gap: 1.25rem;
-  padding-block: 0.95rem;
+  padding-block: 1.1rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.2rem + 4vw, 3.25rem);
-  line-height: 1.05;
-  transform: translateY(105%);
-  transition: transform 0.7s var(--ease-out), color var(--dur-fast);
+  font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.65rem);
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateX(2.5rem);
+  transition: transform 0.6s var(--ease-out), opacity 0.4s var(--ease-out), color var(--dur-fast);
   transition-delay: 0s;
 }
 
@@ -280,15 +316,9 @@
 .mobile-menu__list li:nth-child(6) .mobile-menu__link { --i: 5; }
 
 .mobile-menu.is-open .mobile-menu__link {
-  transform: translateY(0);
-  transition-delay: calc(0.25s + var(--i, 0) * 0.06s), 0s;
-}
-
-.mobile-menu__link small {
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  color: var(--c-champagne);
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.12s + var(--i, 0) * 0.05s), calc(0.12s + var(--i, 0) * 0.05s), 0s;
 }
 
 .mobile-menu__link[aria-current="page"] {
@@ -306,7 +336,7 @@
 
 .mobile-menu.is-open .mobile-menu__footer {
   opacity: 1;
-  transition-delay: 0.6s;
+  transition-delay: 0.4s;
 }
 
 .mobile-menu__contact {

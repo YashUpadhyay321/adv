@@ -80,6 +80,12 @@
     if (e.target.closest("a[href]")) setOpen(false);
   });
 
+  /* A tap on the dimmed page beside the panel closes the menu */
+  document.addEventListener("click", function (e) {
+    if (!menu.classList.contains("is-open")) return;
+    if (!menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+
   document.addEventListener("keydown", function (e) {
     if (!menu.classList.contains("is-open")) return;
 

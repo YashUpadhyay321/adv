@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Source+Sans+3:wght@400..700&display=swap">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
@@ -60,13 +60,14 @@
   </header>
 
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu">
+    <p class="mobile-menu__brand"><span data-config="advocate.name">Piyush Lakhera</span><small>Advocate &amp; Legal Consultant</small></p>
     <nav aria-label="Mobile">
       <ul class="mobile-menu__list" role="list">
-        <li><a class="mobile-menu__link" data-nav="home" href="index.html"><small>01</small>Home</a></li>
-        <li><a class="mobile-menu__link" data-nav="about" aria-current="page" href="about.html"><small>02</small>About</a></li>
-        <li><a class="mobile-menu__link" data-nav="practice" href="practice-areas.html"><small>03</small>Practice Areas</a></li>
-        <li><a class="mobile-menu__link" data-nav="insights" href="insights.html"><small>04</small>Insights</a></li>
-        <li><a class="mobile-menu__link" data-nav="contact" href="contact.html"><small>05</small>Contact</a></li>
+        <li><a class="mobile-menu__link" data-nav="home" href="index.html">Home</a></li>
+        <li><a class="mobile-menu__link" data-nav="about" aria-current="page" href="about.html">About</a></li>
+        <li><a class="mobile-menu__link" data-nav="practice" href="practice-areas.html">Practice Areas</a></li>
+        <li><a class="mobile-menu__link" data-nav="insights" href="insights.html">Insights</a></li>
+        <li><a class="mobile-menu__link" data-nav="contact" href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="mobile-menu__footer">
@@ -94,22 +95,19 @@
             <span class="hero__line" data-hero-line><span>preparation.</span></span>
           </h1>
           <p class="lead measure muted" data-hero-fade>Mr. Piyush Lakhera is a Delhi-based advocate and the founder of The Office of Mr. Piyush Lakhera, Advocate and Legal Consultant.</p>
-          <div class="btn-group" data-hero-fade>
-            <a class="btn" href="contact.html#enquiry">Request a Consultation <svg class="icon btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </div>
         </div>
         <figure class="page-hero__figure">
           <div class="media media--portrait" data-hero-image>
+            <picture>
+              <source media="(min-width: 1280px)" srcset="assets/images/portrait-wide-800.webp 800w, assets/images/portrait-wide-1210.webp 1210w" sizes="40vw" width="1210" height="968">
+              <source media="(min-width: 1025px)" srcset="assets/images/portrait-square-640.webp 640w, assets/images/portrait-square-970.webp 970w" sizes="40vw" width="970" height="970">
             <img src="assets/images/portrait-1100.webp"
                  srcset="assets/images/portrait-640.webp 640w, assets/images/portrait-1100.webp 1100w"
                  sizes="(max-width: 768px) 90vw, 32vw"
                  alt="Portrait of Piyush Lakhera, Advocate"
                  width="1100" height="1375" fetchpriority="high" decoding="async">
+            </picture>
           </div>
-          <figcaption class="hero__plate" data-hero-fade>
-            <span class="hero__plate-name">Piyush Lakhera</span>
-            <span class="hero__plate-role">Advocate &middot; Bar Council of Delhi</span>
-          </figcaption>
         </figure>
       </div>
     </section>
@@ -121,39 +119,9 @@
 
         <div class="pi-top">
           <p class="profile-intro__lead" data-reveal>Mr. Piyush Lakhera is an independent legal professional and the founder of <em>The Office of Mr.&nbsp;Piyush Lakhera</em>, Advocate and Legal Consultant. He is a Delhi-based advocate, enrolled with the Bar Council of Delhi.</p>
-          <aside class="pi-contact" data-reveal aria-label="Contact the office">
-            <p class="pi-contact__label">Speak with the office</p>
-            <a class="pi-contact__phone" href="tel:+919354776474" data-config-href="phone" data-config="contact.phone">+91 93547 76474</a>
-            <a class="pi-contact__email" href="mailto:office.piyushlakhera@gmail.com" data-config-href="email" data-config="contact.email">office.piyushlakhera@gmail.com</a>
-            <p class="pi-contact__note">Monday &ndash; Saturday, by appointment</p>
-            <a class="link-arrow" href="contact.html#enquiry">Request a consultation <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          </aside>
         </div>
 
-        <ul class="pi-cards" role="list" data-reveal-stagger>
-            <li class="pi-card">
-              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
-              <span class="pi-card__label">Enrolment</span>
-              <span class="pi-card__value">Bar Council of Delhi</span>
-            </li>
-            <li class="pi-card">
-              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-              <span class="pi-card__label">Office</span>
-              <span class="pi-card__value">17, Central Lane, Babar Road, New Delhi</span>
-            </li>
-            <li class="pi-card">
-              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-              <span class="pi-card__label">Education</span>
-              <span class="pi-card__value">LL.M. in Criminal Law, GGSIPU &middot; LL.B., Campus Law Centre</span>
-            </li>
-            <li class="pi-card">
-              <span class="pi-card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-              <span class="pi-card__label">Practice focus</span>
-              <span class="pi-card__value">Criminal, White-Collar, Matrimonial &amp; Constitutional Law</span>
-            </li>
-        </ul>
-
-        <div class="pi-bio" data-reveal>
+        <div class="pi-bio pi-bio--single" data-reveal>
           <div class="pi-bio__col">
             <h3 class="pi-bio__label">Education</h3>
             <ul class="pi-list" role="list">
@@ -162,16 +130,6 @@
               <li><span class="pi-list__title">Diploma in International Human Rights, Humanitarian Law and Refugee Law</span></li>
               <li><span class="pi-list__title">LL.M. in Criminal Law</span><span class="pi-list__meta">University School of Law and Legal Studies, Guru Gobind Singh Indraprastha University (GGSIPU)</span></li>
             </ul>
-          </div>
-          <div class="pi-bio__col">
-            <h3 class="pi-bio__label">Practice focus</h3>
-            <ul class="pi-list pi-list--areas" role="list">
-              <li><span class="pi-list__title">Criminal Law</span></li>
-              <li><span class="pi-list__title">White-Collar Crime</span></li>
-              <li><span class="pi-list__title">Matrimonial Disputes</span></li>
-              <li><span class="pi-list__title">Constitutional Law</span></li>
-            </ul>
-            <p class="pi-bio__office"><span>Office</span>17, Central Lane, Babar Road, New Delhi</p>
           </div>
         </div>
       </div>
@@ -194,7 +152,7 @@
             <p>His academic grounding in criminal law and human rights informs a practice that spans criminal, white-collar and writ matters, alongside matrimonial, property and commercial disputes.</p>
           </div>
           <dl class="facts background__facts" data-render="facts" data-reveal>
-            <div class="facts__row"><dt>Education</dt><dd>LL.M. (Criminal Law), GGSIPU &middot; LL.B., Campus Law Centre, University of Delhi</dd></div>
+            <div class="facts__row"><dt>Education</dt><dd>LL.B., Campus Law Centre, Faculty of Law, University of Delhi<br>LL.M. (Criminal Law), GGSIPU, Delhi</dd></div>
             <div class="facts__row"><dt>Enrolment</dt><dd>Bar Council of Delhi</dd></div>
           </dl>
         </div>

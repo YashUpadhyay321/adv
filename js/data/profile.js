@@ -99,7 +99,7 @@ window.PROFILE = {
 
   /* Quick facts used on the homepage introduction and About page */
   facts: [
-    { label: "Education", value: "LL.M. (Criminal Law), GGSIPU · LL.B., Campus Law Centre, University of Delhi" },
+    { label: "Education", value: ["LL.B., Campus Law Centre, Faculty of Law, University of Delhi", "LL.M. (Criminal Law), GGSIPU, Delhi"] },
     { label: "Enrolment", value: "Bar Council of Delhi" },
   ],
 
