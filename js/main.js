@@ -103,7 +103,32 @@
     });
   }
 
+  /* Real pixel sizes, so the browser reserves the right shape */
+  var IMAGE_SIZES = {
+    "architecture-glass-800.webp": [800, 764],
+    "books-pen-1600.webp": [1600, 900],
+    "books-pen-800.webp": [800, 450],
+    "columns-800.webp": [800, 533],
+    "desk-writing-800.webp": [800, 534],
+    "library-busts-1600.webp": [1600, 1067],
+    "library-busts-800.webp": [800, 533],
+    "library-round-1200.webp": [1200, 1680],
+    "library-round-800.webp": [800, 1120],
+    "pages-1600.webp": [1600, 1067],
+    "pages-800.webp": [800, 533],
+  };
+  /* Practice cards are small: offer a 560px version */
+  function cardSrcset(path) {
+    if (!/-800\.webp$/.test(path)) return "";
+    return ' srcset="' + esc(url(path.replace(/-800\.webp$/, "-560.webp"))) + " 560w, " + esc(url(path)) + ' 800w" sizes="(max-width: 640px) 19rem, 30vw"';
+  }
+  function dims(path) {
+    var s = IMAGE_SIZES[String(path || "").split("/").pop()];
+    return s ? ' width="' + s[0] + '" height="' + s[1] + '"' : "";
+  }
+
   window.Site = {
+    dims: dims,
     cfg: cfg,
     root: root,
     icon: icon,
@@ -174,7 +199,7 @@
   if (advocate.logo) {
     $$(".brand__mark").forEach(function (el) {
       el.classList.add("brand__mark--logo");
-      el.innerHTML = '<img src="' + esc(url(advocate.logo)) + '" alt="">';
+      el.innerHTML = '<img src="' + esc(url(advocate.logo)) + '" alt="" width="240" height="240">';
     });
   }
 
@@ -223,7 +248,7 @@
         return (
           '<a class="practice-card" href="' + url("practice-areas.html#" + area.slug) + '">' +
           (area.image
-            ? '<span class="practice-card__media" aria-hidden="true"><img src="' + esc(url(area.image)) + '" alt="" loading="lazy" decoding="async"></span>'
+            ? '<span class="practice-card__media" aria-hidden="true"><img src="' + esc(url(area.image)) + '"' + cardSrcset(area.image) + dims(area.image) + ' alt="" loading="lazy" decoding="async"></span>'
             : "") +
           '<span class="practice-card__top">' +
           '<span class="practice-card__icon">' + icon(area.icon || "file-text") + "</span>" +
@@ -263,7 +288,7 @@
         return (
           '<article class="pa-item" id="' + esc(area.slug) + '" data-reveal>' +
           (area.image
-            ? '<figure class="pa-item__media"><div class="media media--zoom"><img src="' + esc(url(area.image)) + '"' + srcset(area.image) + ' sizes="(max-width: 1024px) 92vw, 40vw" alt="" loading="lazy" decoding="async" width="800" height="533"></div></figure>'
+            ? '<figure class="pa-item__media"><div class="media media--zoom"><img src="' + esc(url(area.image)) + '"' + srcset(area.image) + ' sizes="(max-width: 1024px) 92vw, 40vw" alt="" loading="lazy" decoding="async"' + dims(area.image) + '></div></figure>'
             : "") +
           '<div class="pa-item__content">' +
           '<header class="pa-item__head">' +
@@ -534,7 +559,9 @@
      ------------------------------------------------------------------------ */
 
   (function barCouncilNotice() {
-    if (!cfg.features || !cfg.features.barCouncilDisclaimer) return;
+    /* The inline script in <head> raises a dark curtain before first paint */
+    function dropCurtain() { docEl.classList.remove("bci-pending"); }
+    if (!cfg.features || !cfg.features.barCouncilDisclaimer) { dropCurtain(); return; }
     var KEY = "bci-disclaimer-accepted";
 
     /* Earlier versions remembered the choice forever; clear that flag */
@@ -553,11 +580,11 @@
     function remember() {
       try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     }
-    if (acceptedThisSession() && !isReload()) return;
+    if (acceptedThisSession() && !isReload()) { dropCurtain(); return; }
 
     var name = "Mr. " + esc(advocate.name || "the advocate");
     var mark = advocate.logo
-      ? '<img class="bci__logo-img" src="' + esc(url(advocate.logo)) + '" alt="">'
+      ? '<img class="bci__logo-img" src="' + esc(url(advocate.logo)) + '" alt="" width="240" height="240">'
       : '<span class="bci__monogram" aria-hidden="true">' + esc(advocate.initials || "") + "</span>";
     var points = [
       "You are seeking information about " + name + " of your own accord, and there has been no advertisement, solicitation, invitation or inducement of any kind by " + name + " or anyone on his behalf.",
@@ -606,7 +633,7 @@
 
     /* Wait a frame so the entrance transition runs */
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () { dialog.classList.add("is-visible"); });
+      requestAnimationFrame(function () { dialog.classList.add("is-visible"); dropCurtain(); });
     });
 
     var agree = dialog.querySelector("[data-bci-agree]");

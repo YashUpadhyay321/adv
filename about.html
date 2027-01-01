@@ -6,14 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F2EC">
   <script>(function(d){d.classList.add("js","anim-ready");setTimeout(function(){if(!window.__anim)d.classList.remove("anim-ready")},3500)})(document.documentElement);</script>
+  <script>(function(d){try{var n=performance.getEntriesByType("navigation")[0];if(!sessionStorage.getItem("bci-disclaimer-accepted")||(n&&n.type==="reload")){d.classList.add("bci-pending");setTimeout(function(){d.classList.remove("bci-pending")},5000)}}catch(e){}})(document.documentElement);</script>
   <link rel="icon" href="assets/icons/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <link rel="stylesheet" href="css/mobile.css" media="(max-width: 640px)">
+  <link rel="stylesheet" href="css/site.min.css">
+  <link rel="stylesheet" href="css/mobile.min.css" media="(max-width: 640px)">
   <!-- /partial:head -->
   <link rel="preload" as="image" fetchpriority="high" href="assets/images/portrait-full-800.webp" imagesrcset="assets/images/portrait-full-480.webp 480w, assets/images/portrait-full-640.webp 640w, assets/images/portrait-full-800.webp 800w, assets/images/portrait-full-960.webp 960w, assets/images/portrait-full-1373.webp 1373w" imagesizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw">
   <title>About — Piyush Lakhera</title>
@@ -185,7 +182,7 @@
                 <img src="assets/images/library-wall-800.webp"
                      srcset="assets/images/library-wall-800.webp 800w, assets/images/library-wall-1600.webp 1600w"
                      sizes="(max-width: 1024px) 92vw, 34vw"
-                     alt="" loading="lazy" decoding="async">
+                     alt="" loading="lazy" decoding="async" width="800" height="469">
               </div>
             </figure>
           </div>

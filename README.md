@@ -24,6 +24,8 @@ npx serve .
 
 Opening `index.html` directly by double-clicking also works for most pages. A local server is recommended because the 404 page uses root-relative paths and form submission needs HTTP.
 
+> **After editing any file in `css/`, run `node tools/build-css.mjs`.** The pages load the joined, minified `site.min.css` and `mobile.min.css`.
+
 ## 2. Project structure
 
 ```

@@ -2858,3 +2858,20 @@ noscript .noscript-note,
   height: 100%;
   object-fit: contain;
 }
+
+/* Disclaimer curtain: covers the page from the very first paint until the
+   dialog is ready, so the site never flashes before it */
+.bci-pending body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 299;
+  background: #0E100F;
+}
+
+/* No fade on entry: the curtain is already dark */
+.bci.is-visible:not(.is-leaving),
+.bci.is-visible:not(.is-leaving) .bci__panel {
+  transition-duration: 0.01s;
+  transition-delay: 0s;
+}

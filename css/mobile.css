@@ -2793,3 +2793,12 @@ body .bci .bci__actions .btn {
 .anim-ready #main [data-hero-image] {
   opacity: 1;
 }
+
+.bci-pending body::before {
+  background: #1B1E1C;
+}
+
+/* Netlify's free-plan badge sits bottom right: keep the buttons above it */
+body:has(script[data-nf-variant]) .bci .bci__panel {
+  padding-bottom: 4.5rem;
+}

@@ -64,7 +64,7 @@
     return (
       '<article class="article-item">' + meta(a) +
       /* Shown on phones only; a hidden lazy image is never downloaded */
-      '<span class="article-item__thumb" aria-hidden="true"><img src="' + esc(url(a.thumb || a.image)) + '" alt="" loading="lazy" decoding="async" width="800" height="600"></span>' +
+      '<span class="article-item__thumb" aria-hidden="true"><img src="' + esc(url(a.thumb || a.image)) + '" alt="" loading="lazy" decoding="async"' + Site.dims(a.thumb || a.image) + '></span>' +
       '<h3 class="article-item__title"><a href="' + href(a) + '">' + esc(a.title) + "</a></h3>" +
       '<p class="article-item__summary">' + esc(a.summary) + "</p>" +
       icon("arrow-up-right", "icon article-item__arrow") +
@@ -75,7 +75,7 @@
   function cardHTML(a) {
     return (
       '<article class="article-card" data-category="' + esc(a.category) + '">' +
-      '<div class="media media--zoom"><img src="' + esc(url(a.thumb || a.image)) + '" alt="" loading="lazy" decoding="async" width="800" height="600"></div>' +
+      '<div class="media media--zoom"><img src="' + esc(url(a.thumb || a.image)) + '" alt="" loading="lazy" decoding="async"' + Site.dims(a.thumb || a.image) + '></div>' +
       meta(a) +
       '<h3 class="article-card__title"><a href="' + href(a) + '">' + esc(a.title) + "</a></h3>" +
       '<p class="article-card__summary">' + esc(a.summary) + "</p>" +
