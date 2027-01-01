@@ -4699,3 +4699,64 @@ ul.pi-cards {
 .article-item__thumb {
   display: none;
 }
+
+/* ==========================================================================
+   Hero portrait, uncropped: the frame has exactly the photograph's shape
+   (1373 x 1145) at every width, so no part of it is ever trimmed.
+   ========================================================================== */
+
+.hero__figure .hero__portrait,
+.page-hero--portrait .page-hero__figure .media--portrait {
+  height: auto;
+  aspect-ratio: 1373 / 1145;
+}
+
+@media (min-width: 1025px) {
+  .hero__figure,
+  .page-hero--portrait .page-hero__figure {
+    width: min(100%, calc(1.1991 * max(20rem, 100svh - var(--header-h) - 9rem)));
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero__figure,
+  .page-hero--portrait .page-hero__figure {
+    width: min(92%, calc(1.1991 * max(20rem, 100svh - var(--header-h) - 9rem)));
+  }
+}
+
+/* Tablet: an equal share of the row on Home, the full width on About */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero > .hero__grid > .hero__content {
+    grid-column: 1 / span 6;
+  }
+
+  .hero > .hero__grid > .hero__figure {
+    grid-column: 7 / -1;
+  }
+
+  .page-hero--portrait .page-hero__grid > .page-hero__figure {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .hero > .hero__grid > .hero__figure,
+  .page-hero--portrait .page-hero__grid > .page-hero__figure {
+    max-width: none;
+  }
+}
+
+/* Home first fold: header, hero and the facts row always fit one screen.
+   The photograph gives way (keeping its shape) when the window is short. */
+@media (min-width: 1025px) {
+  .hero > .hero__grid > .hero__figure {
+    width: min(100%, calc(1.1991 * max(14rem, 100svh - var(--header-h) - 11.4rem)));
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero > .hero__grid > .hero__figure {
+    width: min(92%, calc(1.1991 * max(14rem, 100svh - var(--header-h) - 11.4rem)));
+  }
+}

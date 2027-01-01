@@ -2745,3 +2745,46 @@ body .bci .bci__actions .btn {
 #main .intro__degrees {
   display: none;
 }
+
+/* --- Hero portrait: the whole photograph, edge to edge, nothing over it ---- */
+
+#main .hero__figure .hero__portrait,
+#main .page-hero__figure .media--portrait {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1373 / 1145;
+}
+
+#main .hero__portrait::after,
+#main .page-hero__figure .media::after {
+  content: none;
+}
+
+#main .hero__content {
+  margin-top: 1.75rem;
+}
+
+/* Blend the photograph into the dark page. A mask (not an overlay) reveals
+   the real background behind it, so there is no visible seam. */
+#main .hero__figure .hero__portrait,
+#main .page-hero__figure .media--portrait {
+  background: none;
+}
+
+#main .hero__figure .hero__portrait {
+  -webkit-mask-image: linear-gradient(180deg, #000 76%, rgba(0, 0, 0, 0.86) 84%, rgba(0, 0, 0, 0.5) 92%, rgba(0, 0, 0, 0.15) 97%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 76%, rgba(0, 0, 0, 0.86) 84%, rgba(0, 0, 0, 0.5) 92%, rgba(0, 0, 0, 0.15) 97%, transparent 100%);
+}
+
+#main .page-hero__figure .media--portrait {
+  -webkit-mask-image: linear-gradient(0deg, #000 72%, rgba(0, 0, 0, 0.8) 82%, rgba(0, 0, 0, 0.35) 93%, transparent 100%);
+  mask-image: linear-gradient(0deg, #000 72%, rgba(0, 0, 0, 0.8) 82%, rgba(0, 0, 0, 0.35) 93%, transparent 100%);
+}
+
+#main .hero__content {
+  margin-top: 1rem;
+}
+
+#main .page-hero--portrait .page-hero__figure {
+  margin-top: 0;
+}
