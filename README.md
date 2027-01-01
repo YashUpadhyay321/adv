@@ -212,4 +212,4 @@ This replaces the content between `<!-- partial:name -->` markers in every page.
 - Photography: [Unsplash](https://unsplash.com) (Unsplash License: free to use, attribution appreciated). These are placeholders to be replaced.
 - [GSAP](https://gsap.com) (free under the GreenSock standard licence, including ScrollTrigger)
 - [Lucide](https://lucide.dev) icon geometry (ISC licence)
-- Fonts: Libre Baskerville and Source Sans 3 via Google Fonts (SIL Open Font License)
+- Fonts: Libre Baskerville and Source Sans 3, self-hosted in `assets/fonts` (SIL Open Font License)

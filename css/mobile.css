@@ -2788,3 +2788,8 @@ body .bci .bci__actions .btn {
 #main .page-hero--portrait .page-hero__figure {
   margin-top: 0;
 }
+
+/* The hero photograph is visible from the first paint (no fade-in) */
+.anim-ready #main [data-hero-image] {
+  opacity: 1;
+}

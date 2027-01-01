@@ -41,7 +41,8 @@
   var heroImage = document.querySelector("[data-hero-image]");
   var tl = gsap.timeline({ defaults: { ease: EASE }, delay: 0.1 });
 
-  if (heroImage) {
+  /* Phones show the photograph at once: fading it in delays the largest paint */
+  if (heroImage && !phone) {
     tl.fromTo(heroImage, { opacity: 0 }, { opacity: 1, duration: 1.1 }, 0);
     var heroImg = heroImage.querySelector("img");
     if (heroImg && !phone) tl.fromTo(heroImg, { scale: 1.06 }, { scale: 1, duration: 1.6, clearProps: "transform" }, 0);

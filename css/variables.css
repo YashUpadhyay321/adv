@@ -1,3 +1,29 @@
+/* Fonts are served from this site (SIL Open Font License), which avoids a
+   render-blocking request to Google and two extra connections */
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/libre-baskerville.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/libre-baskerville-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/source-sans-3.woff2") format("woff2");
+}
+
 /* ==========================================================================
    DESIGN TOKENS
    Single source of truth for colour, type, spacing and motion.

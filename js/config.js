@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
     practiceName: "The Office of Piyush Lakhera",
     /* Path to the logo image (e.g. "assets/images/logo.png"). While empty,
        the "PL" monogram is used in the header and disclaimer. */
-    logo: "assets/images/logo-mark.png",
+    logo: "assets/images/logo-mark-240.webp",
     designation: "Advocate & Legal Consultant",
     /* Shown in the hero and contact pages */
     location: "New Delhi, India",
